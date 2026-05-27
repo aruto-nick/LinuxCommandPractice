@@ -24,7 +24,7 @@ $ git init
 $ git add README.md
 $ git commit -m "first commit"
 $ git branch -M main
-$ git remote add origin git@github.com:{Githubアカウント名}/LinuxCommandPractice.git
+$ git remote add origin git@github.com:aruto-nick/LinuxCommandPractice.git
 $ git push -u origin main
 # ここまでGithubリポジトリ作成時の初期コマンド
 
@@ -41,34 +41,38 @@ $ ls
 $ mkdir ./practice_dir_1/practice_dir_2
 
 # 11. `LinuxCommandPractice`ディレクトリ内から**移動せずに**、`practice_dir_1`内に`practice_dir_2`ディレクトリが作成されていることを確認(表示)してください。**但し、相対パスを使用してください。**
-$ ls ./practice_dir_1/practice_dir_2
+$ ls ./practice_dir_1
 
 # 12. `LinuxCommandPractice`ディレクトリ内から**移動せずに**、`./practice_dir_1/practice_dir_2`ディレクトリ内に`practice_file1.txt`、`practice_file2.txt`というファイルを**一回のコマンドで**作成してください。**但し、相対パスを使用してください。**
-$ mkdir -p ./practice_dir_1/practice_dir_2/{practice_file1.txt,practice_file2.txt}
+$ touch ./practice_dir_1/practice_dir_2/practice_file1.txt ./practice_dir_1/practice_dir_2/practice_file2.txt
 
 # 13 `practice_dir_2`に移動してください。**但し、相対パスを使用してください。**
 $ cd ./practice_dir_1/practice_dir_2
 
 # 14. `practice_file1.txt`を2つ上の階層のディレクトリ(`LinuxCommandPractice`)へ**移動**してください。**但し、相対パスを使用してください。**
-$ cp practice_file1.txt ../..
+$ mv practice_file1.txt ../../
 
 # 15. `practice_file2.txt`を2つ上の階層のディレクトリ(`LinuxCommandPractice`)へ**コピー**してください。**但し、相対パスを使用してください。**
-$ cp practice_file1.txt ../..
+$ cp practice_file2.txt ../..
 
 # 16. カレントディレクトリの`practice_file2.txt`を削除してください。**但し、相対パスを使用してください。**
-$ rm .
+$ rm practice_file2.txt
 
 # 17. `practice_file2.txt`が削除されていることを確認(表示)してください。
-$ ls ./practice_file1.txt
+$ ls 
 
 # 18. 2つ上の階層のディレクトリ(`LinuxCommandPractice`)へ移動してください。**但し、相対パスを使用してください。**
 $ cd ../..
 
 # 19. `practice_dir_2`ディレクトリを削除してください。**但し、相対パスを使用してください。**
-$ rm ./practice_file1.txt/practice_file2.txt
+$ rm -r practice_dir_1/practice_dir_2
 
 # 20. `vi`または`vim`を用いて、カレントディレクトリにある`practice_file1.txt`に`I'm good at Linux commands!`と書き込んでください。
-$ vi practice_file1.txt i "I'm good at Linux commands!" :wq
+$ vim practice_file1.txt
+$ i
+$ I'm good at Linux commands!
+$ esc
+$ :wq
 
 # 21. `practice_file1.txt`に書き込んだ内容を出力してください。
-cat practice_file1.txt
+$ cat practice_file1.txt
